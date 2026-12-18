@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>index.html</title>
+<meta name="claude:search" content="A daily morning practice page for a banking exam aspirant named Sujal. It opens with a greeting, then Maths shows multiplication tables and squares followed by ten simplification questions with instant feedback and a result. English and Reasoning sections are coming soon. Calm sunrise-themed quiz page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf3f8;--surface:#ffffff;--ink:#14213d;--muted:#51607a;--line:#c9d8e4;--sun:#f2a541;--ok:#1f7a4d;--okbg:#e2f4ea;--bad:#b3261e;--badbg:#fbe7e5;--en:#0f766e;--re:#4f46e5;--ma:#b45309;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2e;--surface:#17243d;--ink:#eef3fa;--muted:#a8b6cc;--line:#2b3b58;--sun:#f6b756;--ok:#5fd39a;--okbg:#12301f;--bad:#ff9c94;--badbg:#3a1a18;--en:#5eead4;--re:#a5b4fc;--ma:#fbbf24}}
+:root[data-theme="dark"]{--bg:#0f1a2e;--surface:#17243d;--ink:#eef3fa;--muted:#a8b6cc;--line:#2b3b58;--sun:#f6b756;--ok:#5fd39a;--okbg:#12301f;--bad:#ff9c94;--badbg:#3a1a18;--en:#5eead4;--re:#a5b4fc;--ma:#fbbf24}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+.hero{position:relative;overflow:hidden;padding:56px 0 28px}
+.sun{position:absolute;right:-70px;top:-10px;width:230px;height:230px;border-radius:50%;background:var(--sun);opacity:.9}
+.hero h1{position:relative;margin:0;font:800 clamp(2.6rem,10vw,4.4rem)/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+.hero p{position:relative;margin:14px 0 0;font-size:1.3rem;max-width:22ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar a{color:var(--ink);text-decoration:none;font-weight:600;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;background:var(--surface)}
+.bar a:hover,.bar a:focus-visible{border-color:var(--ink)}
+.bar .prog{margin-left:auto;color:var(--muted);font-size:.95rem}
+section{margin-top:40px}
+section h2{margin:0;font:800 1.9rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;padding-left:14px;border-left:6px solid var(--c)}
+section .sub{margin:6px 0 0 20px;color:var(--muted);font-size:.98rem}
+.q{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.q p{margin:0 0 12px;font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.opts{grid-template-columns:1fr}}
+.opt{font:inherit;color:inherit;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt:focus-visible,.again:focus-visible,.bar a:focus-visible{outline:3px solid var(--c,var(--ink));outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:10px;min-height:1.5em;font-size:.98rem;color:var(--muted)}
+.done{margin-top:44px;padding:24px;border-radius:14px;background:var(--surface);border:2px solid var(--sun);display:none}
+.done.show{display:block}
+.done h3{margin:0 0 6px;font:800 1.6rem/1.1 "Bricolage Grotesque",system-ui,sans-serif}
+.again{margin-top:14px;font:600 1rem "Source Sans 3",system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:10px 22px;cursor:pointer}
+.ref{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ref h3{margin:0 0 10px;font:800 1.2rem/1.1 "Bricolage Grotesque",system-ui,sans-serif}
+.scroll{overflow-x:auto;margin-bottom:18px}
+.ref table{border-collapse:collapse;font-size:.92rem;min-width:540px}
+.ref th,.ref td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--line)}
+.ref th{color:var(--c);font-weight:600}
+.sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px;font-size:.95rem}
+.sq span{background:var(--bg);border-radius:8px;padding:4px 8px}
+.tip{margin:16px 0 0;font-weight:600}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="sun" aria-hidden="true"></div>
+<h1>Hello, Sujal!</h1>
+<p>Let’s begin your day with some easy questions.</p>
+</header>
+<nav class="bar" aria-label="Sections">
+<a href="#english">English</a><a href="#reasoning">Reasoning</a><a href="#maths">Maths</a>
+<span class="prog" id="prog" aria-live="polite">0 of 12 answered</span>
+</nav>
+<main id="app"></main>
+<div class="done" id="done" role="status">
+<h3>That’s a strong start, Sujal.</h3>
+<p id="final"></p>
+<button class="again" id="again" type="button">Practice again</button>
+</div>
+</div>
+<script>
+var DATA=[
+{id:"english",title:"English",sub:"Vocabulary, grammar and spelling.",c:"var(--en)",qs:[
+]},
+{id:"reasoning",title:"Reasoning",sub:"Patterns, odd ones out and simple directions.",c:"var(--re)",qs:[
+]},
+{id:"maths",title:"Maths",sub:"Tables, squares and simplification.",c:"var(--ma)",ref:true,qs:[
+["15 × 12 + 144 ÷ 8 = ?",["188","208","198","218"],2,"15 × 12 = 180 and 144 ÷ 8 = 18, so 198."],
+["25² − 18² = ?",["301","291","311","349"],0,"25² = 625 and 18² = 324, so 301."],
+["17 × 6 + 48 = ?",["160","150","140","170"],1,"17 × 6 = 102, plus 48 is 150."],
+["400 ÷ 16 + 13² = ?",["184","204","214","194"],3,"400 ÷ 16 = 25 and 13² = 169, so 194."],
+["18 × 5 − 7 × 9 = ?",["17","37","27","47"],2,"18 × 5 = 90 and 7 × 9 = 63, so 27."],
+["14² + 6² = ?",["232","222","242","252"],0,"14² = 196 and 6² = 36, so 232."],
+["(96 + 24) ÷ 8 × 3 = ?",["35","45","55","40"],1,"96 + 24 = 120, 120 ÷ 8 = 15, then 15 × 3 = 45."],
+["19 × 11 − 9² = ?",["118","138","128","148"],2,"19 × 11 = 209 and 9² = 81, so 128."],
+["12 × 15 ÷ 4 + 25 = ?",["65","75","80","70"],3,"12 × 15 = 180, 180 ÷ 4 = 45, plus 25 is 70."],
+["22² − 21² = ?",["43","47","41","45"],0,"22² = 484 and 21² = 441. Shortcut: 22 + 21 = 43."]]}
+];
+var total=0,answered=0,correct=0;
+DATA.forEach(function(s){total+=s.qs.length});
+var app=document.getElementById("app");
+function ref(sec){
+ var w=document.createElement("div");w.className="ref";
+ var t="<h3>Tables up to 20</h3><div class=\"scroll\"><table><thead><tr><th></th>";
+ for(var m=1;m<=10;m++){t+="<th>×"+m+"</th>"}
+ t+="</tr></thead><tbody>";
+ for(var n=2;n<=20;n++){t+="<tr><th>"+n+"</th>";for(var k=1;k<=10;k++){t+="<td>"+n*k+"</td>"}t+="</tr>"}
+ t+="</tbody></table></div><h3>Squares up to 25</h3><div class=\"sq\">";
+ for(var j=1;j<=25;j++){t+="<span>"+j+"² = "+j*j+"</span>"}
+ t+="</div><p class=\"tip\">Know these well and the questions below get much quicker. This is where they pay off.</p>";
+ w.innerHTML=t;sec.appendChild(w);
+}
+function build(){
+ app.innerHTML="";answered=0;correct=0;
+ document.getElementById("done").classList.remove("show");
+ DATA.forEach(function(s){
+  var sec=document.createElement("section");sec.id=s.id;sec.style.setProperty("--c",s.c);
+  var h=document.createElement("h2");h.textContent=s.title;sec.appendChild(h);
+  var sb=document.createElement("p");sb.className="sub";sb.textContent=s.sub;sec.appendChild(sb);
+  if(s.ref)ref(sec);
+  if(!s.qs.length){var e=document.createElement("p");e.className="sub";e.textContent="Questions are coming soon.";sec.appendChild(e)}
+  s.qs.forEach(function(q){
+   var box=document.createElement("div");box.className="q";
+   var p=document.createElement("p");p.textContent=q[0];box.appendChild(p);
+   var g=document.createElement("div");g.className="opts";
+   var fb=document.createElement("div");fb.className="fb";fb.setAttribute("aria-live","polite");
+   q[1].forEach(function(t,i){
+    var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;
+    b.onclick=function(){
+     var all=g.querySelectorAll(".opt");
+     all.forEach(function(x){x.disabled=true});
+     all[q[2]].classList.add("right");
+     answered++;
+     if(i===q[2]){correct++;fb.textContent="Correct. "+(q[3]||"")}
+     else{b.classList.add("wrong");fb.textContent="Not quite. The answer is “"+q[1][q[2]]+"”. "+(q[3]||"")}
+     update();
+    };
+    g.appendChild(b);
+   });
+   box.appendChild(g);box.appendChild(fb);sec.appendChild(box);
+  });
+  app.appendChild(sec);
+ });
+ update();
+}
+function update(){
+ document.getElementById("prog").textContent=total?answered+" of "+total+" answered":"";
+ if(total>0&&answered===total){
+  var msg=correct>=8?"You’re already comfortable with this. Next, a few days of slightly harder simplification will keep you moving.":correct>=5?"You have a solid base. About a week of daily simplification will make it quicker, and the tables and squares will help.":"This is a good place to begin. Spend a week on the tables and squares, then try these again. The speed comes sooner than you’d expect.";
+  document.getElementById("final").textContent="You got "+correct+" of "+total+" right. "+msg;
+  var d=document.getElementById("done");d.classList.add("show");d.scrollIntoView({behavior:"smooth",block:"center"});
+ }
+}
+document.getElementById("again").onclick=function(){build();window.scrollTo(0,0)};
+build();
+</script>
+</body>
+</html>
