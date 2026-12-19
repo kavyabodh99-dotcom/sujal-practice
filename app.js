@@ -54,9 +54,9 @@ h+='<p class="m" style="margin:12px 0">'+(wd?nd+" of 5 done.":"Finish your warm-
 var go=!d.wd?["Start the 10 new words","#/words"]:!d.qd?["Start simplification and approximation","#/warmq"]:nxt?["Start "+nxt.l,nxt.h]:null;
 h+=go?'<a class="btn" href="'+go[1]+'">'+go[0]+'</a>':'<div class="w">All done for today. Proud of you, Sujal!</div>';V.innerHTML=h}
 function words(){var d=D();if(!d.w){d.w=[];for(var i=0;i<10;i++)d.w.push((S.ptr+i)%WORDS.length);save()}
-V.innerHTML='<a class="back" href="#/today">‹ Today</a><h1>10 new words</h1><p class="s">Read each word and its meaning. Then a quick check.</p>'+d.w.map(function(i){return '<div class="c"><div class="f"><b>'+WORDS[i][0]+'</b><span class="m">'+WORDS[i][1]+'</span></div></div>'}).join("")+'<a class="btn" href="#/wordquiz">I’ve read them. Quick check</a>'}
-function wordquiz(){var d=D();if(!d.w)return words();quiz({items:wordItems(d),start:d.wd?0:d.wi||0,c0:d.wd?0:d.wc||0,onAns:function(n,c){if(!d.wd){d.wi=n;d.wc=c}},onEnd:function(){if(!d.wd){d.wd=1;S.ptr=(S.ptr+10)%WORDS.length}act();save()},back:["Back to Today","#/today"],more:"Give me 10 new vocabulary words useful for banking exams, with meanings and a short example sentence each."})}
-function warmq(){var d=D();quiz({items:genWarm(),tid:"simp",start:d.qd?0:d.qi||0,c0:d.qd?0:d.qc||0,intro:"Simplification gives the exact answer. In approximation you round the numbers first, then calculate.",onAns:function(n,c){if(!d.qd){d.qi=n;d.qc=c}},onEnd:function(){d.qd=1;save()},back:["Back to Today","#/today"],more:"Give me 10 new easy to moderate simplification and approximation questions for banking exams, with answers and short explanations."})}
+V.innerHTML='<a class="back" href="#/start">‹ Back</a><h1>10 new words</h1><p class="s">Read each word and its meaning. Then a quick check.</p>'+d.w.map(function(i){return '<div class="c"><div class="f"><b>'+WORDS[i][0]+'</b><span class="m">'+WORDS[i][1]+'</span></div></div>'}).join("")+'<a class="btn" href="#/wordquiz">I’ve read them. Quick check</a>'}
+function wordquiz(){var d=D();if(!d.w)return words();quiz({items:wordItems(d),start:d.wd?0:d.wi||0,c0:d.wd?0:d.wc||0,onAns:function(n,c){if(!d.wd){d.wi=n;d.wc=c}},onEnd:function(){if(!d.wd){d.wd=1;S.ptr=(S.ptr+10)%WORDS.length}act();save()},back:["Continue","#/start"],more:"Give me 10 new vocabulary words useful for banking exams, with meanings and a short example sentence each."})}
+function warmq(){var d=D();quiz({items:genWarm(),tid:"simp",start:d.qd?0:d.qi||0,c0:d.qd?0:d.qc||0,intro:"Simplification gives the exact answer. In approximation you round the numbers first, then calculate.",onAns:function(n,c){if(!d.qd){d.qi=n;d.qc=c}},onEnd:function(){d.qd=1;save()},back:["Continue","#/start"],more:"Give me 10 new easy to moderate simplification and approximation questions for banking exams, with answers and short explanations."})}
 function practice(id){var t=ALL.filter(function(x){return x.id==id})[0],isd=id=="daily";if(!isd&&!(t&&TOPICS[id]))return today();
 var items=isd?daily():TOPICS[id].qs.map(function(x){return{q:x[0],o:x[1],a:x[2],w:x[3]}});
 quiz({items:items,tid:isd?null:id,onEnd:function(){if(isd){D().tasks.q=1;save()}},back:isd?["Back to Today","#/today"]:["Back to the topic","#/topic/"+id],more:"Give me 10 new easy to moderate "+(isd?"mixed Maths":t.n)+" questions for banking exams, with answers and short explanations."})}
@@ -83,16 +83,28 @@ function progress(){var dn=ALL.filter(function(t){return S.done[t.id]}).length,a
 ["M","T","W","T","F","S","S"].forEach(function(l,i){var dt=new Date(now);dt.setDate(now.getDate()-dow+i);var d=S.days[dt.toLocaleDateString("en-CA")],on=d&&d.any;wk+=on?1:0;dots+='<span class="'+(on?"y":"")+'">'+l+'</span>'});
 var rev=ALL.filter(function(t){var s=S.ts[t.id];return s&&s.a>=5&&s.c/s.a<.7});
 V.innerHTML='<h1>Your progress</h1><p class="s">Every step counts, Sujal.</p><div class="w"><h2>'+(dn?"Nice work.":"Your journey starts here.")+'</h2><p class="m">'+(dn?"You’ve finished "+dn+" topic"+(dn>1?"s":"")+". Keep going at your own pace.":"One small step today is enough.")+'</p></div><div class="g"><div class="w"><span class="n">'+dn+' of '+ALL.length+'</span><span class="m">Topics completed</span></div><div class="w"><span class="n">'+S.att+'</span><span class="m">Questions attempted</span></div><div class="w"><span class="n">'+acc+'</span><span class="m">Accuracy</span></div><div class="w"><span class="n">'+wk+' of 7</span><span class="m">Days this week</span></div></div><div class="w"><h2>This week</h2><div class="days">'+dots+'</div><p class="m">Missed a day? That’s okay. Let’s continue where we left off.</p></div><div class="w"><h2>Worth a quick revision</h2>'+(rev.length?rev.map(function(t){return '<a class="tr" href="#/topic/'+t.id+'"><span class="f">'+t.n+'</span><span class="ch">Revise</span></a>'}).join(""):'<p class="m">Nothing to revise yet. Great.</p>')+'</div>'}
+function start(){var d=D(),wd=d.wd&&d.qd,go=!d.wd?["Yes, let’s warm up","#/words"]:!d.qd?["Next: 20 quick questions","#/warmq"]:["Continue to my subjects","#/home"];
+V.innerHTML='<div class="hero"><p class="hi st1">Hello, Sujal!</p><h1 class="st2">'+(wd?"Warm-up done. Nice work!":"Let’s warm up first, shall we?")+'</h1><p class="s st3" style="margin:4px 0 6px">'+(wd?"Your brain is ready. Time to pick a subject.":"10 new words and 20 quick questions. Take your time, and breaks are always okay.")+'</p><p class="chips st3"><span class="ch">10 new words'+(d.wd?" ✓":"")+'</span><span class="ch">20 questions'+(d.qd?" ✓":"")+'</span></p><a class="btn st4" href="'+go[1]+'" style="margin-top:12px">'+go[0]+'</a></div>'}
+function home(){var SUB=[["E","English","Words, grammar and reading."],["R","Reasoning","Puzzles, patterns and logic."],["M","Maths","Numbers, speed and accuracy."]];
+var h='<h1>Your three subjects</h1><p class="s">Hey Sujal, here’s how this works. You’ll study three subjects: English, Reasoning and Maths. Tap a subject to see its topics, then pick one to begin.</p>';
+SUB.forEach(function(s){var l=ALL.filter(function(t){return t.s==s[0]}),dn=l.filter(function(t){return S.done[t.id]}).length,op=U.o==s[0];
+h+='<div class="w"><button class="sh" type="button" data-a="sub" data-s="'+s[0]+'" aria-expanded="'+op+'"><span class="f"><span class="sn">'+s[1]+'</span><span class="m">'+s[2]+'</span></span><span class="ch">'+dn+' of '+l.length+'</span><span class="chev" aria-hidden="true">⌄</span></button>';
+if(op)h+='<div class="sublist">'+l.map(function(t){return '<a class="tr" href="#/topic/'+t.id+'">'+(S.done[t.id]?'<span class="o d">'+CHK+'</span>':'<span class="o"></span>')+'<span class="f">'+t.n+'</span><span class="m">Stage '+(t.si+1)+'</span></a>'}).join("")+'</div>';
+h+='</div>'});
+V.innerHTML=h+'<a class="btn alt" href="#/today">See today’s plan</a>'}
 V.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.dataset.a;
 if(a=="pick")pick(+t.dataset.j);else if(a=="next"){Q.i++;Q.ans=false;drawQ()}
 else if(a=="tg"){var d=D(),k=t.dataset.k;d.tasks[k]=d.tasks[k]?0:1;if(d.tasks[k])d.any=1;save();today()}
 else if(a=="ck"){S.chk[t.dataset.k]=!S.chk[t.dataset.k];save();route()}
 else if(a=="fin"){var i=t.dataset.id;S.done[i]=!S.done[i];if(S.done[i])act();save();route()}
-else if(a=="all"){U.all=!U.all;journey()}});
-document.getElementById("px").onclick=function(){pc=true;pop.hidden=true};
-var VW={today:today,journey:journey,progress:progress,topic:topic,practice:practice,words:words,wordquiz:wordquiz,warmq:warmq},TAB={today:0,words:0,wordquiz:0,warmq:0,journey:1,topic:1,practice:1,progress:2};
-function route(){var p=(location.hash.slice(2)||"today").split("/"),n=VW[p[0]]?p[0]:"today";VW[n](p[1]);
-V.classList.remove("fi");void V.offsetWidth;V.classList.add("fi");window.scrollTo(0,0);
-var a=document.querySelectorAll("#tabs a");for(var i=0;i<a.length;i++)a[i].classList.toggle("on",i==TAB[n]);pop.hidden=!(n=="today"&&!pc)}
+else if(a=="all"){U.all=!U.all;journey()}
+else if(a=="sub"){U.o=U.o==t.dataset.s?"":t.dataset.s;home()}});
+var pt;document.getElementById("px").onclick=function(){pc=true;pop.classList.remove("show")};
+function popCtl(n){clearTimeout(pt);pop.classList.remove("show");if(n=="start"&&!pc)pt=setTimeout(function(){pop.classList.add("show")},5000)}
+var GATE={start:1,words:1,wordquiz:1,warmq:1},VW={start:start,home:home,today:today,journey:journey,progress:progress,topic:topic,practice:practice,words:words,wordquiz:wordquiz,warmq:warmq},TAB={home:0,today:0,words:0,wordquiz:0,warmq:0,journey:1,topic:1,practice:1,progress:2};
+function route(){var p=(location.hash.slice(2)||"start").split("/"),n=VW[p[0]]?p[0]:"start",d=D();
+if(!GATE[n]&&!(d.wd&&d.qd)){location.hash="#/start";n="start";p=["start"]}
+VW[n](p[1]);V.classList.remove("fi");void V.offsetWidth;V.classList.add("fi");window.scrollTo(0,0);
+var tb=document.getElementById("tabs"),a=tb.querySelectorAll("a");tb.hidden=!!GATE[n];for(var i=0;i<a.length;i++)a[i].classList.toggle("on",i==TAB[n]);popCtl(n)}
 window.addEventListener("hashchange",route);route();
 })();
