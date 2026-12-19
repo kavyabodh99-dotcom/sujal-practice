@@ -45,7 +45,7 @@ document.getElementById("nx").innerHTML='<button class="btn" type="button" data-
 function wrow(l,m,dn,h){return '<div class="c">'+(dn?'<span class="o d">'+CHK+'</span>':'<span class="o"></span>')+'<a class="f" href="'+h+'"><b>'+l+'</b></a><span class="ch">'+m+'</span></div>'}
 function plan(){function nx(s){return ALL.filter(function(t){return t.s==s&&!S.done[t.id]})[0]||ALL.filter(function(t){return t.s==s})[0]}
 var m=nx("M"),r=nx("R"),e=nx("E");return[{k:"m",l:"Maths",c:"sM",n:m.n,h:"#/topic/"+m.id,m:20},{k:"r",l:"Reasoning",c:"sR",n:r.n,h:"#/topic/"+r.id,m:15},{k:"e",l:"English",c:"sE",n:e.n,h:"#/topic/"+e.id,m:15},{k:"q",l:"Daily questions",c:"",n:"10 mixed questions",h:"#/practice/daily",m:15},{k:"v",l:"Revision",c:"",n:"Tables and squares",h:"#/topic/calc",m:5}]}
-function today(){var d=D(),wd=d.wd&&d.qd,h='<h1>Hello, Sujal!</h1><p class="s">Let’s begin your day with some easy questions. Take a break whenever you need one.</p>';
+function today(){var d=D(),wd=d.wd&&d.qd,h='<h1>Welcome, bro!</h1><p class="s">Let’s begin your day with some easy questions. Take a break whenever you need one.</p>';
 h+='<div class="w"><h2>Warm-up first</h2><p class="m" style="margin-bottom:8px">'+(wd?"Warm-up done. Nice work, Sujal.":"Two short parts to get your brain going.")+'</p>'+wrow("10 new words","10 min",d.wd,"#/words")+wrow("Simplification and approximation: 20 questions","25 min",d.qd,"#/warmq")+'</div><h2 style="margin:16px 0 8px">Today’s plan</h2>';
 var nd=0,nxt=null;plan().forEach(function(it){var dn=d.tasks[it.k];if(dn)nd++;else if(!nxt)nxt=it;
 var tx='<span class="k '+it.c+'">'+it.l+'</span><b>'+it.n+'</b>';
@@ -83,15 +83,15 @@ function progress(){var dn=ALL.filter(function(t){return S.done[t.id]}).length,a
 ["M","T","W","T","F","S","S"].forEach(function(l,i){var dt=new Date(now);dt.setDate(now.getDate()-dow+i);var d=S.days[dt.toLocaleDateString("en-CA")],on=d&&d.any;wk+=on?1:0;dots+='<span class="'+(on?"y":"")+'">'+l+'</span>'});
 var rev=ALL.filter(function(t){var s=S.ts[t.id];return s&&s.a>=5&&s.c/s.a<.7});
 V.innerHTML='<h1>Your progress</h1><p class="s">Every step counts, Sujal.</p><div class="w"><h2>'+(dn?"Nice work.":"Your journey starts here.")+'</h2><p class="m">'+(dn?"You’ve finished "+dn+" topic"+(dn>1?"s":"")+". Keep going at your own pace.":"One small step today is enough.")+'</p></div><div class="g"><div class="w"><span class="n">'+dn+' of '+ALL.length+'</span><span class="m">Topics completed</span></div><div class="w"><span class="n">'+S.att+'</span><span class="m">Questions attempted</span></div><div class="w"><span class="n">'+acc+'</span><span class="m">Accuracy</span></div><div class="w"><span class="n">'+wk+' of 7</span><span class="m">Days this week</span></div></div><div class="w"><h2>This week</h2><div class="days">'+dots+'</div><p class="m">Missed a day? That’s okay. Let’s continue where we left off.</p></div><div class="w"><h2>Worth a quick revision</h2>'+(rev.length?rev.map(function(t){return '<a class="tr" href="#/topic/'+t.id+'"><span class="f">'+t.n+'</span><span class="ch">Revise</span></a>'}).join(""):'<p class="m">Nothing to revise yet. Great.</p>')+'</div>'}
-function start(){var d=D(),wd=d.wd&&d.qd,go=!d.wd?["Yes, let’s warm up","#/words"]:!d.qd?["Next: 20 quick questions","#/warmq"]:["Continue to my subjects","#/home"];
-V.innerHTML='<div class="hero"><p class="hi st1">Hello, Sujal!</p><h1 class="st2">'+(wd?"Warm-up done. Nice work!":"Let’s warm up first, shall we?")+'</h1><p class="s st3" style="margin:4px 0 6px">'+(wd?"Your brain is ready. Time to pick a subject.":"10 new words and 20 quick questions. Take your time, and breaks are always okay.")+'</p><p class="chips st3"><span class="ch">10 new words'+(d.wd?" ✓":"")+'</span><span class="ch">20 questions'+(d.qd?" ✓":"")+'</span></p><a class="btn st4" href="'+go[1]+'" style="margin-top:12px">'+go[0]+'</a></div>'}
-function home(){var SUB=[["E","English","Words, grammar and reading."],["R","Reasoning","Puzzles, patterns and logic."],["M","Maths","Numbers, speed and accuracy."]];
-var h='<h1>Your three subjects</h1><p class="s">Hey Sujal, here’s how this works. You’ll study three subjects: English, Reasoning and Maths. Tap a subject to see its topics, then pick one to begin.</p>';
+function start(){var d=D(),wd=d.wd&&d.qd,go=!d.wd?["Yes, let’s go","#/home"]:!d.qd?["Next: 20 quick questions","#/warmq"]:["Continue to my subjects","#/home"];
+V.innerHTML='<div class="hero"><p class="hi st1">Welcome, bro!</p><h1 class="st2">'+(wd?"Warm-up done. Nice work!":"Let’s get started, shall we?")+'</h1><p class="s st3" style="margin:4px 0 6px">'+(wd?"Your brain is ready. Time to pick a subject.":"First, a quick look at what you’ll study. Then a short warm-up with 10 new words and 20 quick questions. Take your time, and breaks are always okay.")+'</p><p class="chips st3"><span class="ch">10 new words'+(d.wd?" ✓":"")+'</span><span class="ch">20 questions'+(d.qd?" ✓":"")+'</span></p><a class="btn st4" href="'+go[1]+'" style="margin-top:12px">'+go[0]+'</a></div>'}
+function home(){var d=D(),wd=d.wd&&d.qd,SUB=[["E","English","Words, grammar and reading."],["R","Reasoning","Puzzles, patterns and logic."],["M","Maths","Numbers, speed and accuracy."]];
+var h='<h1>Your three subjects</h1><p class="s">'+(wd?"Hey Sujal, here’s how this works. You’ll study three subjects: English, Reasoning and Maths. Tap a subject to see its topics, then pick one to begin.":"Hey Sujal, this is your syllabus. You’ll study three subjects: English, Reasoning and Maths. Tap a subject to see its topics. After a short warm-up, you can start any topic.")+'</p>';
 SUB.forEach(function(s){var l=ALL.filter(function(t){return t.s==s[0]}),dn=l.filter(function(t){return S.done[t.id]}).length,op=U.o==s[0];
 h+='<div class="w"><button class="sh" type="button" data-a="sub" data-s="'+s[0]+'" aria-expanded="'+op+'"><span class="f"><span class="sn">'+s[1]+'</span><span class="m">'+s[2]+'</span></span><span class="ch">'+dn+' of '+l.length+'</span><span class="chev" aria-hidden="true">⌄</span></button>';
-if(op)h+='<div class="sublist">'+l.map(function(t){return '<a class="tr" href="#/topic/'+t.id+'">'+(S.done[t.id]?'<span class="o d">'+CHK+'</span>':'<span class="o"></span>')+'<span class="f">'+t.n+'</span><span class="m">Stage '+(t.si+1)+'</span></a>'}).join("")+'</div>';
+if(op)h+='<div class="sublist">'+l.map(function(t){return '<'+(wd?'a class="tr" href="#/topic/'+t.id+'"':'span class="tr"')+'>'+(S.done[t.id]?'<span class="o d">'+CHK+'</span>':'<span class="o"></span>')+'<span class="f">'+t.n+'</span><span class="m">Stage '+(t.si+1)+'</span></'+(wd?'a':'span')+'>'}).join("")+'</div>';
 h+='</div>'});
-V.innerHTML=h+'<a class="btn alt" href="#/today">See today’s plan</a>'}
+V.innerHTML=h+(wd?'<a class="btn alt" href="#/today">See today’s plan</a>':'<a class="btn" href="'+(d.wd?"#/warmq":"#/words")+'">Okay, now the warm-up</a>')}
 V.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.dataset.a;
 if(a=="pick")pick(+t.dataset.j);else if(a=="next"){Q.i++;Q.ans=false;drawQ()}
 else if(a=="tg"){var d=D(),k=t.dataset.k;d.tasks[k]=d.tasks[k]?0:1;if(d.tasks[k])d.any=1;save();today()}
@@ -99,12 +99,14 @@ else if(a=="ck"){S.chk[t.dataset.k]=!S.chk[t.dataset.k];save();route()}
 else if(a=="fin"){var i=t.dataset.id;S.done[i]=!S.done[i];if(S.done[i])act();save();route()}
 else if(a=="all"){U.all=!U.all;journey()}
 else if(a=="sub"){U.o=U.o==t.dataset.s?"":t.dataset.s;home()}});
-var pt;document.getElementById("px").onclick=function(){pc=true;pop.classList.remove("show")};
-function popCtl(n){clearTimeout(pt);pop.classList.remove("show");if(n=="start"&&!pc)pt=setTimeout(function(){pop.classList.add("show")},5000)}
-var GATE={start:1,words:1,wordquiz:1,warmq:1},VW={start:start,home:home,today:today,journey:journey,progress:progress,topic:topic,practice:practice,words:words,wordquiz:wordquiz,warmq:warmq},TAB={home:0,today:0,words:0,wordquiz:0,warmq:0,journey:1,topic:1,practice:1,progress:2};
+var pt,pt2,pt3;document.getElementById("px").onclick=function(){pc=true;pop.classList.remove("show")};
+function popCtl(n){clearTimeout(pt);clearTimeout(pt2);clearTimeout(pt3);pop.classList.remove("show");pop.classList.remove("out");if(n=="start"&&!pc)pt=setTimeout(function(){pop.classList.add("show");pt2=setTimeout(function(){pop.classList.add("out");pt3=setTimeout(function(){pop.classList.remove("show");pop.classList.remove("out");pc=true},600)},4200)},2000)}
+var cat=document.getElementById("cat"),ct;
+function catCtl(n,hid){clearTimeout(ct);cat.classList.remove("say");cat.classList.toggle("up",!hid);if(n=="home"){cat.classList.add("say");ct=setTimeout(function(){cat.classList.remove("say")},7000)}}
+var GATE={start:1,home:1,words:1,wordquiz:1,warmq:1},HIDE={start:1,words:1,wordquiz:1,warmq:1},VW={start:start,home:home,today:today,journey:journey,progress:progress,topic:topic,practice:practice,words:words,wordquiz:wordquiz,warmq:warmq},TAB={home:0,today:0,words:0,wordquiz:0,warmq:0,journey:1,topic:1,practice:1,progress:2};
 function route(){var p=(location.hash.slice(2)||"start").split("/"),n=VW[p[0]]?p[0]:"start",d=D();
 if(!GATE[n]&&!(d.wd&&d.qd)){location.hash="#/start";n="start";p=["start"]}
 VW[n](p[1]);V.classList.remove("fi");void V.offsetWidth;V.classList.add("fi");window.scrollTo(0,0);
-var tb=document.getElementById("tabs"),a=tb.querySelectorAll("a");tb.hidden=!!GATE[n];for(var i=0;i<a.length;i++)a[i].classList.toggle("on",i==TAB[n]);popCtl(n)}
+var tb=document.getElementById("tabs"),a=tb.querySelectorAll("a");var hid=!!HIDE[n]||(n=="home"&&!(d.wd&&d.qd));tb.hidden=hid;for(var i=0;i<a.length;i++)a[i].classList.toggle("on",i==TAB[n]);popCtl(n);catCtl(n,hid)}
 window.addEventListener("hashchange",route);route();
 })();
