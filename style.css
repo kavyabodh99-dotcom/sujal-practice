@@ -5,7 +5,7 @@ html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;background:transparent;color:var(--ink);font:400 18px/1.5 "Source Sans 3",system-ui,sans-serif}
 .bgimg{position:fixed;inset:0;z-index:-1;background:url(wave.jpg) center/cover no-repeat;filter:blur(3px);transform:scale(1.06)}
 .glow{position:fixed;inset:0;z-index:40;pointer-events:none;box-shadow:inset 0 0 90px 22px rgba(125,200,255,.55),inset 0 0 18px 2px rgba(255,255,255,.55)}
-.app{max-width:720px;margin:0 auto;min-height:100vh;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(200px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.app{max-width:720px;margin:0 auto;min-height:100vh;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(160px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .fi{animation:fadein .6s ease both}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h1{margin:0;font:800 clamp(2.2rem,9vw,3.2rem)/1.05 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
@@ -89,3 +89,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 .cb::after{content:"";position:absolute;right:-6px;bottom:12px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px}
 .cat.say .cb{display:block;transform-origin:bottom right;animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.mt{display:flex;align-items:center;gap:12px;min-height:80px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;color:inherit;text-decoration:none;transition:border-color .2s,transform .15s}
+.mt:hover{border-color:var(--ink)}.mt:active{transform:scale(.99)}
+.mt b{display:block;font:800 1.3rem/1.15 "Bricolage Grotesque",system-ui,sans-serif}
+.mt .go{font-size:1.8rem;color:var(--muted)}

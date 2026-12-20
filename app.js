@@ -1,5 +1,7 @@
 (function(){
-var V=document.getElementById("view"),cat=document.getElementById("cat"),cb=document.getElementById("cb"),KEY="sujal-v1",U={},RT="start",STEP=0,ct,cq;
+var V=document.getElementById("view"),cat=document.getElementById("cat"),cb=document.getElementById("cb")||(cat&&cat.querySelector&&cat.querySelector(".cb")),KEY="sujal-v1",U={},RT="start",STEP=0,ct,cq;
+var MFB=[{t:"Warm up",d:"10 new words and 20 quick questions",h:"#/words"},{t:"Learn a new topic",d:"The next topic in each subject",h:"#/learn"},{t:"Syllabus",d:"All topics in English, Reasoning and Maths",h:"#/syllabus"},{t:"Your progress",d:"Topics done, accuracy and days this week",h:"#/progress"}];
+["tabs","pop"].forEach(function(i){var x=document.getElementById(i);if(x&&x.parentNode)x.parentNode.removeChild(x)});
 var S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 ["done","ts","days","chk"].forEach(function(k){S[k]=S[k]||{}});S.ptr=S.ptr||0;S.att=S.att||0;S.cor=S.cor||0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -45,11 +47,11 @@ if(Q.onAns)Q.onAns(Q.i+1,Q.c);save();
 document.getElementById("fb").textContent=(ok?"Correct. ":"Not quite. The answer is “"+q.o[q.a]+"”. ")+q.w;
 document.getElementById("nx").innerHTML='<button class="btn" type="button" data-a="next">'+(Q.i+1>=Q.items.length?"Finish":"Next")+'</button>'}
 function start(){V.innerHTML='<div class="hero"><h1 class="st1">Welcome, bro!</h1><p class="s st2" style="margin:6px 0 10px">Let’s get started, shall we?</p><a class="btn st3" href="#/syllabus">Yes, let’s go</a><p class="m st3" style="text-align:center;margin-top:8px">or tap anywhere</p></div>'}
-function syllabus(){var h=(S.intro?'<a class="back" href="#/menu">‹ Back</a>':'')+'<h1>Your three subjects</h1><p class="s">Click on the subjects to see your syllabus</p>';
+function syllabus(){var h=(S.intro?'<a class="back" href="#/menu">‹ Back</a>':'')+'<h1>Your three subjects</h1><div style="height:16px"></div>';
 SUBJ.forEach(function(g){var dn=0,rows="";g.t.forEach(function(n,i){var id=g.k+(i+1),d=S.done[id];if(d)dn++;rows+=(S.intro?'<a class="tr" href="#/topic/'+id+'">':'<div class="tr">')+(d?'<span class="o d">'+CHK+'</span>':'<span class="o"></span>')+'<span class="f">'+n+'</span><span class="m">'+(i+1)+'</span>'+(S.intro?'</a>':'</div>')});
 var op=U.o==g.k;h+='<div class="w"><button class="sh" type="button" data-a="sub" data-s="'+g.k+'" aria-expanded="'+op+'"><span class="f"><span class="sn">'+g.n+'</span><span class="m">'+g.b+'</span></span><span class="ch">'+dn+' of '+g.t.length+'</span><span class="chev" aria-hidden="true">⌄</span></button>'+(op?'<div class="sublist">'+rows+'</div>':"")+'</div>'});
 V.innerHTML=h+(S.intro?'':'<a class="btn" href="#/menu">Okay, take me to the menu</a>')}
-function menu(){S.intro=1;save();V.innerHTML='<h1>Menu</h1><p class="s">What would you like to do today?</p>'+MENU.map(function(m){return '<a class="mt" href="'+m.h+'"><span class="f"><b>'+m.t+'</b><span class="m">'+m.d+'</span></span><span class="go" aria-hidden="true">›</span></a>'}).join("")}
+function menu(){S.intro=1;save();V.innerHTML='<h1>Menu</h1><p class="s">What would you like to do today?</p>'+(typeof MENU!=="undefined"?MENU:MFB).map(function(m){return '<a class="mt" href="'+m.h+'"><span class="f"><b>'+m.t+'</b><span class="m">'+m.d+'</span></span><span class="go" aria-hidden="true">›</span></a>'}).join("")}
 function learn(){var h='<a class="back" href="#/menu">‹ Back</a><h1>Learn a new topic</h1><p class="s">Here’s the next topic in each subject.</p>';
 SUBJ.forEach(function(g){var t=ALL.filter(function(x){return x.s==g.k&&!S.done[x.id]})[0];if(t)h+='<a class="c" href="#/topic/'+t.id+'" style="text-decoration:none;color:inherit"><div class="f"><span class="k s'+g.k+'">'+g.n+'</span><b>'+t.n+'</b></div><span class="ch">Start</span></a>'});
 V.innerHTML=h}
@@ -87,6 +89,6 @@ function route(){var p=(location.hash.slice(2)||(S.intro?"menu":"start")).split(
 V.classList.remove("fi");void V.offsetWidth;V.classList.add("fi");window.scrollTo(0,0);
 
 clearTimeout(ct);clearTimeout(cq);cat.classList.remove("say");
-if(n=="start"){STEP=0;ct=setTimeout(function(){say("hi sujal")},900)}if(n=="menu"&&!U.hello){U.hello=1;ct=setTimeout(function(){say("hi sujal");ct=setTimeout(function(){cat.classList.remove("say")},3500)},700)}}
+if(n=="start"){STEP=0;ct=setTimeout(function(){say("hi sujal")},900)}if(n=="syllabus"&&!S.intro)ct=setTimeout(function(){say("click on the subjects to see your syllabus")},600);if(n=="menu"&&!U.hello){U.hello=1;ct=setTimeout(function(){say("hi sujal");ct=setTimeout(function(){cat.classList.remove("say")},3500)},700)}}
 window.addEventListener("hashchange",route);route();
 })();
