@@ -45,7 +45,7 @@ if(Q.onAns)Q.onAns(Q.i+1,Q.c);save();
 document.getElementById("fb").textContent=(ok?"Correct. ":"Not quite. The answer is “"+q.o[q.a]+"”. ")+q.w;
 document.getElementById("nx").innerHTML='<button class="btn" type="button" data-a="next">'+(Q.i+1>=Q.items.length?"Finish":"Next")+'</button>'}
 function start(){V.innerHTML='<div class="hero"><h1 class="st1">Welcome, bro!</h1><p class="s st2" style="margin:6px 0 10px">Let’s get started, shall we?</p><a class="btn st3" href="#/syllabus">Yes, let’s go</a><p class="m st3" style="text-align:center;margin-top:8px">or tap anywhere</p></div>'}
-function syllabus(){var h=(S.intro?'<a class="back" href="#/menu">‹ Back</a>':'')+'<h1>Your three subjects</h1><p class="s">Tap a subject to see its topics.</p>';
+function syllabus(){var h=(S.intro?'<a class="back" href="#/menu">‹ Back</a>':'')+'<h1>Your three subjects</h1><p class="s">Click on the subjects to see your syllabus</p>';
 SUBJ.forEach(function(g){var dn=0,rows="";g.t.forEach(function(n,i){var id=g.k+(i+1),d=S.done[id];if(d)dn++;rows+=(S.intro?'<a class="tr" href="#/topic/'+id+'">':'<div class="tr">')+(d?'<span class="o d">'+CHK+'</span>':'<span class="o"></span>')+'<span class="f">'+n+'</span><span class="m">'+(i+1)+'</span>'+(S.intro?'</a>':'</div>')});
 var op=U.o==g.k;h+='<div class="w"><button class="sh" type="button" data-a="sub" data-s="'+g.k+'" aria-expanded="'+op+'"><span class="f"><span class="sn">'+g.n+'</span><span class="m">'+g.b+'</span></span><span class="ch">'+dn+' of '+g.t.length+'</span><span class="chev" aria-hidden="true">⌄</span></button>'+(op?'<div class="sublist">'+rows+'</div>':"")+'</div>'});
 V.innerHTML=h+(S.intro?'':'<a class="btn" href="#/menu">Okay, take me to the menu</a>')}
@@ -80,13 +80,13 @@ V.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t)
 if(a=="pick")pick(+t.dataset.j);else if(a=="next"){Q.i++;Q.ans=false;drawQ()}
 else if(a=="ck"){S.chk[t.dataset.k]=!S.chk[t.dataset.k];save();route()}
 else if(a=="fin"){var i=t.dataset.id;S.done[i]=!S.done[i];if(S.done[i])act();save();route()}
-else if(a=="sub"){var s=t.dataset.s,op=U.o!=s;U.o=op?s:"";syllabus();if(op&&!U.said){U.said=1;say("dekh ye to hogya syllabus");cq=setTimeout(function(){say("to har din ya to tu ek topic shuru kar sakta h ya phir pehle warm up kar sakta h")},3500)}}});
+else if(a=="sub"){var s=t.dataset.s,op=U.o!=s;U.o=op?s:"";syllabus()}});
 document.addEventListener("click",function(e){if(RT!="start"||e.target.closest("a,button"))return;clearTimeout(ct);if(STEP==0){STEP=1;say("you have 3 subjects you have to study")}else{location.hash="#/syllabus"}});
 var VW={start:start,menu:menu,syllabus:syllabus,learn:learn,words:words,wordquiz:wordquiz,warmq:warmq,topic:topic,practice:practice,progress:progress};
 function route(){var p=(location.hash.slice(2)||(S.intro?"menu":"start")).split("/"),n=VW[p[0]]?p[0]:"start";RT=n;VW[n](p[1]);
 V.classList.remove("fi");void V.offsetWidth;V.classList.add("fi");window.scrollTo(0,0);
 
 clearTimeout(ct);clearTimeout(cq);cat.classList.remove("say");
-if(n=="start"){STEP=0;ct=setTimeout(function(){say("hi sujal")},900)}if(n=="syllabus")U.said=S.intro?1:0;if(n=="menu"&&!U.hello){U.hello=1;ct=setTimeout(function(){say("hi sujal");ct=setTimeout(function(){cat.classList.remove("say")},3500)},700)}}
+if(n=="start"){STEP=0;ct=setTimeout(function(){say("hi sujal")},900)}if(n=="menu"&&!U.hello){U.hello=1;ct=setTimeout(function(){say("hi sujal");ct=setTimeout(function(){cat.classList.remove("say")},3500)},700)}}
 window.addEventListener("hashchange",route);route();
 })();
