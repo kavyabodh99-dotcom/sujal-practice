@@ -5,7 +5,7 @@ html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;background:transparent;color:var(--ink);font:400 18px/1.5 "Source Sans 3",system-ui,sans-serif}
 .bgimg{position:fixed;inset:0;z-index:-1;background:url(wave.jpg) center/cover no-repeat;filter:blur(3px);transform:scale(1.06)}
 .glow{position:fixed;inset:0;z-index:40;pointer-events:none;box-shadow:inset 0 0 90px 22px rgba(125,200,255,.55),inset 0 0 18px 2px rgba(255,255,255,.55)}
-.app{max-width:720px;margin:0 auto;min-height:100vh;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(96px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.app{max-width:720px;margin:0 auto;min-height:100vh;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(200px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .fi{animation:fadein .6s ease both}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h1{margin:0;font:800 clamp(2.2rem,9vw,3.2rem)/1.05 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 .cat{position:fixed;right:12px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:flex-end;gap:4px;max-width:calc(100vw - 24px);animation:fadein .8s ease .3s both}
 .cat.up{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .cimg{width:78px;height:auto;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));animation:bob 3s ease-in-out infinite}
-.cb{display:none;position:relative;margin-bottom:34px;background:#fff;color:#14213d;border-radius:16px;padding:9px 12px;font:800 1rem/1.2 "Bricolage Grotesque",system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.cb{display:none;max-width:min(250px,58vw);position:relative;margin-bottom:34px;background:#fff;color:#14213d;border-radius:16px;padding:9px 12px;font:800 1rem/1.2 "Bricolage Grotesque",system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .cb::after{content:"";position:absolute;right:-6px;bottom:12px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px}
 .cat.say .cb{display:block;transform-origin:bottom right;animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
